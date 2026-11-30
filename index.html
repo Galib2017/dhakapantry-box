@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DhakaPantry Box | Curated Weekly Bangladeshi Pantry Subscription</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Fraunces (Artisanal Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Tailwind Configuration for Artisanal Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1B4332',
+                            light: '#2D6A4F',
+                            dark: '#112A20',
+                            muted: '#E8F0EC'
+                        },
+                        terracotta: {
+                            DEFAULT: '#C85A32',
+                            hover: '#B04A25',
+                            light: '#F9ECE7'
+                        },
+                        cream: {
+                            DEFAULT: '#FAF7F2',
+                            dark: '#F1EBE1',
+                            card: '#FFFFFF'
+                        },
+                        charcoal: {
+                            DEFAULT: '#1E2421',
+                            muted: '#525B56'
+                        },
+                        ochre: '#D49A3A'
+                    },
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #1E2421;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-serif-display {
+            font-family: 'Fraunces', Georgia, serif;
+        }
+        .nav-link-active {
+            color: #C85A32;
+            font-weight: 700;
+            position: relative;
+        }
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2.5px;
+            background-color: #C85A32;
+            border-radius: 999px;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-terracotta selection:text-white">
+
+    <!-- Academic Prototype Notice Banner -->
+    <div class="bg-forest-dark text-cream text-xs py-2 px-4 text-center border-b border-forest-light/30">
+        <span class="inline-flex items-center gap-1.5 font-medium">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-ochre shrink-0"></i>
+            <span>E-Business (314) Relationship &amp; Brand-Building Prototype — Simulated waitlist only. No live payments or personal data collected.</span>
+        </span>
+    </div>
+
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-cream-dark shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-forest flex items-center justify-center text-cream shadow-sm group-hover:bg-forest-light transition-colors">
+                        <i data-lucide="package-open" class="w-5 h-5 text-ochre"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif-display text-xl sm:text-2xl font-bold text-forest tracking-tight block leading-none">DhakaPantry</span>
+                        <span class="text-[11px] uppercase tracking-widest text-terracotta font-semibold">Weekly Box</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation (4 Core Pages/Sections) -->
+                <nav class="hidden md:flex items-center gap-7" aria-label="Main Navigation">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn text-sm font-medium text-charcoal hover:text-terracotta transition-colors py-1">
+                        1. Home
+                    </button>
+                    <button onclick="navigateTo('how-it-works')" data-nav="how-it-works" class="nav-btn text-sm font-medium text-charcoal hover:text-terracotta transition-colors py-1">
+                        2. How It Works &amp; Boxes
+                    </button>
+                    <button onclick="navigateTo('producers')" data-nav="producers" class="nav-btn text-sm font-medium text-charcoal hover:text-terracotta transition-colors py-1">
+                        3. Our Producers
+                    </button>
+                    <button onclick="navigateTo('join-faq')" data-nav="join-faq" class="nav-btn text-sm font-medium text-charcoal hover:text-terracotta transition-colors py-1">
+                        4. Join &amp; FAQ
+                    </button>
+                </nav>
+
+                <!-- Desktop Primary CTA -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="navigateTo('join-faq')" class="bg-terracotta hover:bg-terracotta-hover text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all active:scale-95">
+                        Join Launch Waitlist
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-forest hover:bg-cream-dark transition-colors focus:outline-none" aria-label="Toggle Menu">
+                    <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                    <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-cream-dark px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-cream-dark flex items-center justify-between">
+                <span>1. Home <span class="text-xs text-charcoal-muted block">Awareness &amp; Sample Box</span></span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-terracotta"></i>
+            </button>
+            <button onclick="navigateTo('how-it-works'); toggleMobileMenu()" data-nav="how-it-works" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-cream-dark flex items-center justify-between">
+                <span>2. How It Works &amp; Boxes <span class="text-xs text-charcoal-muted block">Plans &amp; Flexible Pause</span></span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-terracotta"></i>
+            </button>
+            <button onclick="navigateTo('producers'); toggleMobileMenu()" data-nav="producers" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-cream-dark flex items-center justify-between">
+                <span>3. Our Producers <span class="text-xs text-charcoal-muted block">Regional Provenance &amp; Trust</span></span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-terracotta"></i>
+            </button>
+            <button onclick="navigateTo('join-faq'); toggleMobileMenu()" data-nav="join-faq" class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-cream-dark flex items-center justify-between">
+                <span>4. Join &amp; FAQ <span class="text-xs text-charcoal-muted block">Waitlist &amp; Support</span></span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-terracotta"></i>
+            </button>
+            <div class="pt-2">
+                <button onclick="navigateTo('join-faq'); toggleMobileMenu()" class="w-full bg-terracotta text-white font-semibold py-3 rounded-xl text-center shadow-sm">
+                    Join the Launch Waitlist
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Area -->
+    <main class="flex-grow">
+
+        <!-- =====================================================================
+             PAGE 1: HOME (AWARENESS & CONSIDERATION)
+        ====================================================================== -->
+        <section id="page-home" class="page-section fade-in">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-b from-forest-muted/70 to-cream pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-cream-dark">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <!-- Left Column: Online Value Proposition & CTAs -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 bg-white border border-forest/15 px-3.5 py-1.5 rounded-full text-xs font-semibold text-forest shadow-sm">
+                                <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+                                <span>Stage 1: Awareness &amp; Consideration • Weekly Dhaka Drops</span>
+                            </div>
+                            
+                            <h1 class="text-3xl sm:text-5xl font-bold text-forest leading-tight">
+                                Curated local authenticity, <span class="text-terracotta italic">without</span> the weekly market run.
+                            </h1>
+                            
+                            <p class="text-base sm:text-lg text-charcoal-muted leading-relaxed max-w-2xl">
+                                Every Thursday, DhakaPantry Box delivers small-batch Bangladeshi pantry staples—cold-pressed mustard oil, heirloom rice, sun-dried spices, and wild Sundarbans honey—sourced directly from regional growers on a predictable weekly schedule with zero-hassle pauses.
+                            </p>
+
+                            <!-- Primary & Secondary CTAs -->
+                            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                                <a href="#sample-box-preview" class="inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-light text-white font-semibold px-6 py-3.5 rounded-xl shadow-md transition-all">
+                                    <i data-lucide="eye" class="w-4 h-4 text-ochre"></i>
+                                    <span>Preview This Week's Box</span>
+                                </a>
+                                <button onclick="navigateTo('join-faq')" class="inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta-hover text-white font-semibold px-6 py-3.5 rounded-xl shadow-md transition-all">
+                                    <span>Join the Launch Waitlist</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Trust Signals Bar -->
+                            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-forest/10 text-xs sm:text-sm">
+                                <div class="flex items-center gap-2 text-charcoal">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-forest shrink-0"></i>
+                                    <span>1-Tap Pause or Skip</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-charcoal">
+                                    <i data-lucide="sprout" class="w-4 h-4 text-forest shrink-0"></i>
+                                    <span>Direct Regional Sourcing</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-charcoal">
+                                    <i data-lucide="calendar-check" class="w-4 h-4 text-forest shrink-0"></i>
+                                    <span>Predictable Thursday Slot</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Visual Artisanal Box Card -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-cream-dark shadow-xl relative">
+                                <div class="flex items-center justify-between pb-4 mb-4 border-b border-cream-dark">
+                                    <div>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Curated Edition #04</span>
+                                        <h2 class="text-xl font-bold text-forest">The Monsoon Harvest Box</h2>
+                                    </div>
+                                    <span class="bg-forest-muted text-forest text-xs font-bold px-3 py-1 rounded-full">4 Artisanal Staples</span>
+                                </div>
+
+                                <!-- Custom SVG Artisanal Illustration -->
+                                <div class="bg-cream rounded-2xl p-4 mb-5 flex items-center justify-center border border-cream-dark">
+                                    <svg viewBox="0 0 320 130" class="w-full h-32" aria-label="Illustrated DhakaPantry artisanal jars and rice pouch">
+                                        <!-- Wooden Crate Base -->
+                                        <rect x="25" y="75" width="270" height="42" rx="8" fill="#D49A3A" opacity="0.22" stroke="#1B4332" stroke-width="2"/>
+                                        <line x1="25" y1="95" x2="295" y2="95" stroke="#1B4332" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                        <!-- Mustard Oil Bottle -->
+                                        <rect x="52" y="34" width="38" height="54" rx="7" fill="#E6A82E" stroke="#1B4332" stroke-width="2"/>
+                                        <rect x="63" y="22" width="16" height="12" rx="3" fill="#C85A32" stroke="#1B4332" stroke-width="2"/>
+                                        <rect x="58" y="48" width="26" height="22" rx="3" fill="#FAF7F2"/>
+                                        <!-- Heirloom Rice Pouch -->
+                                        <rect x="108" y="26" width="52" height="62" rx="9" fill="#FAF7F2" stroke="#1B4332" stroke-width="2"/>
+                                        <path d="M124 55 Q134 40 144 55 Q134 65 124 55 Z" fill="#2D6A4F"/>
+                                        <!-- Wild Honey Jar -->
+                                        <rect x="178" y="40" width="42" height="48" rx="10" fill="#C85A32" opacity="0.85" stroke="#1B4332" stroke-width="2"/>
+                                        <rect x="183" y="32" width="32" height="8" rx="3" fill="#1B4332"/>
+                                        <!-- Sun-Dried Spice Tin -->
+                                        <rect x="236" y="46" width="36" height="42" rx="6" fill="#2D6A4F" stroke="#1B4332" stroke-width="2"/>
+                                        <circle cx="254" cy="67" r="8" fill="#FAF7F2"/>
+                                    </svg>
+                                </div>
+
+                                <div class="space-y-2.5 text-sm">
+                                    <div class="flex justify-between items-center py-1.5 border-b border-cream">
+                                        <span class="font-medium text-charcoal">Cold-Pressed Mustard Oil (Pabna)</span>
+                                        <span class="text-xs font-semibold text-forest bg-forest-muted px-2.5 py-0.5 rounded-full">500 ml</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-1.5 border-b border-cream">
+                                        <span class="font-medium text-charcoal">Aromatic Kataribhog Rice (Dinajpur)</span>
+                                        <span class="text-xs font-semibold text-forest bg-forest-muted px-2.5 py-0.5 rounded-full">2 kg</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-1.5 border-b border-cream">
+                                        <span class="font-medium text-charcoal">Sun-Dried Bogura Red Chili &amp; Turmeric</span>
+                                        <span class="text-xs font-semibold text-forest bg-forest-muted px-2.5 py-0.5 rounded-full">250 g</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-1.5">
+                                        <span class="font-medium text-charcoal">Raw Sundarbans Khalisha Honey</span>
+                                        <span class="text-xs font-semibold text-forest bg-forest-muted px-2.5 py-0.5 rounded-full">250 g</span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-5 pt-4 border-t border-cream-dark flex items-center justify-between">
+                                    <div>
+                                        <span class="text-xs text-charcoal-muted block">Starter Box Value</span>
+                                        <span class="text-lg font-bold text-forest">BDT 1,150 <span class="text-xs font-normal text-charcoal-muted">/ week</span></span>
+                                    </div>
+                                    <button onclick="navigateTo('how-it-works')" class="text-sm font-bold text-terracotta hover:underline inline-flex items-center gap-1">
+                                        Compare Plans <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample Weekly Box Detailed Breakdown -->
+            <div id="sample-box-preview" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Transparent Curation</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-forest mt-2">Inside This Week's Pantry Box</h2>
+                    <p class="text-charcoal-muted mt-3 text-sm sm:text-base">
+                        No mystery fillers or silent substitutions. Every week we publish exact weights, batch harvest dates, and origin districts 72 hours before dispatch.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Item 1 -->
+                    <div class="bg-white rounded-2xl p-6 border border-cream-dark shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-4">
+                                <i data-lucide="droplets" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-terracotta">Pabna Ghani Mill</span>
+                            <h3 class="text-lg font-bold text-forest mt-1">Cold-Pressed Mustard Oil</h3>
+                            <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                                First-press wooden ghani oil made from winter-harvested mustard seeds. Unrefined, pungent, and ideal for bhorta and fish curries.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-cream flex items-center justify-between text-xs text-charcoal-muted">
+                            <span>Glass Bottle • 500ml</span>
+                            <span class="font-semibold text-forest">Batch #PB-19</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="bg-white rounded-2xl p-6 border border-cream-dark shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-forest flex items-center justify-center mb-4">
+                                <i data-lucide="wheat" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-terracotta">Dinajpur Sadar</span>
+                            <h3 class="text-lg font-bold text-forest mt-1">Heirloom Kataribhog Rice</h3>
+                            <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                                Single-origin aromatic slender grain rice aged for 6 months for non-sticky texture and natural floral fragrance.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-cream flex items-center justify-between text-xs text-charcoal-muted">
+                            <span>Kraft Sealed • 2kg</span>
+                            <span class="font-semibold text-forest">Batch #DJ-08</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="bg-white rounded-2xl p-6 border border-cream-dark shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-orange-100 text-terracotta flex items-center justify-center mb-4">
+                                <i data-lucide="flame" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-terracotta">Bogura Char Lands</span>
+                            <h3 class="text-lg font-bold text-forest mt-1">Sun-Dried Chili &amp; Turmeric</h3>
+                            <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                                Whole-stem sun-dried Bogura chilies and high-curcumin turmeric roots stone-ground in small batches with zero artificial dyes.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-cream flex items-center justify-between text-xs text-charcoal-muted">
+                            <span>Airtight Tin • 250g</span>
+                            <span class="font-semibold text-forest">Batch #BG-14</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="bg-white rounded-2xl p-6 border border-cream-dark shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-yellow-100 text-yellow-800 flex items-center justify-center mb-4">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-terracotta">Satkhira / Sundarbans</span>
+                            <h3 class="text-lg font-bold text-forest mt-1">Wild Khalisha Blossom Honey</h3>
+                            <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                                Raw, unfiltered mangrove forest honey collected by licensed traditional Mawalis during peak spring bloom.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-cream flex items-center justify-between text-xs text-charcoal-muted">
+                            <span>Amber Jar • 250g</span>
+                            <span class="font-semibold text-forest">Batch #SB-03</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Section Navigation Prompt -->
+                <div class="mt-12 bg-forest rounded-3xl p-6 sm:p-8 text-cream flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold">Wondering how weekly deliveries and pauses work?</h3>
+                        <p class="text-cream/80 text-sm mt-1">Explore our 3-step weekly rhythm, Starter vs. Family plans, and customer-first pause rules.</p>
+                    </div>
+                    <button onclick="navigateTo('how-it-works')" class="w-full md:w-auto shrink-0 bg-ochre hover:bg-amber-500 text-forest-dark font-bold px-6 py-3 rounded-xl transition-colors">
+                        See Box Plans &amp; Cadence &rarr;
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             PAGE 2: HOW IT WORKS & BOXES (CONSIDERATION & DECISION)
+        ====================================================================== -->
+        <section id="page-how-it-works" class="page-section hidden fade-in">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <!-- Header -->
+                <div class="max-w-3xl">
+                    <span class="inline-block bg-terracotta-light text-terracotta text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                        Stage 2: Consideration &amp; Decision
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-bold text-forest">Predictable weekly replenishment, designed around your kitchen.</h1>
+                    <p class="text-charcoal-muted mt-3 text-base leading-relaxed">
+                        Subscription anxiety comes from hidden lock-ins and surprise substitutions. Here is our exact weekly rhythm and transparent box tiers.
+                    </p>
+                </div>
+
+                <!-- 3-Step Weekly Curation & Delivery Cadence -->
+                <div class="mt-12">
+                    <h2 class="text-xl font-bold text-forest mb-6 flex items-center gap-2">
+                        <i data-lucide="clock" class="w-5 h-5 text-terracotta"></i>
+                        <span>Our 3-Step Weekly Curation &amp; Delivery Cadence</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-6 border border-cream-dark relative">
+                            <span class="w-8 h-8 rounded-full bg-forest text-cream font-bold text-sm flex items-center justify-center mb-4">1</span>
+                            <span class="text-xs font-bold uppercase text-terracotta">Monday • 10:00 AM</span>
+                            <h3 class="text-lg font-bold text-forest mt-1">Box Menu Preview &amp; Swap Window</h3>
+                            <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                                You receive a WhatsApp/email preview of Thursday's box items. Need less rice or want to skip the week? Update with one click before Tuesday 8:00 PM.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-cream-dark relative">
+                            <span class="w-8 h-8 rounded-full bg-forest text-cream font-bold text-sm flex items-center justify-center mb-4">2</span>
+                            <span class="text-xs font-bold uppercase text-terracotta">Wednesday • Fresh Packing</span>
+                            <h3 class="text-lg font-bold text-forest mt-1">Batch Quality Check &amp; Sealing</h3>
+                            <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                                Staples arrive at our Dhaka micro-hub from partner growers, pass moisture and seal inspections, and are packed in cushioned, recyclable kraft boxes.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-cream-dark relative">
+                            <span class="w-8 h-8 rounded-full bg-forest text-cream font-bold text-sm flex items-center justify-center mb-4">3</span>
+                            <span class="text-xs font-bold uppercase text-terracotta">Thursday • 4:00 PM – 8:00 PM</span>
+                            <h3 class="text-lg font-bold text-forest mt-1">Scheduled Doorstep Drop</h3>
+                            <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                                Dedicated evening courier riders deliver across Dhaka residential zones with live SMS dispatch alerts and a printed recipe/origin card inside.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Cadence Toggle + Plan Comparison -->
+                <div class="mt-16">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-forest">Choose Your Box Size</h2>
+                            <p class="text-sm text-charcoal-muted mt-1">Switch between weekly or bi-weekly delivery frequency at any time.</p>
+                        </div>
+
+                        <!-- Frequency Switcher -->
+                        <div class="inline-flex bg-cream-dark p-1 rounded-xl border border-forest/10 self-start">
+                            <button id="freq-weekly" onclick="setFrequency('weekly')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-forest text-white shadow-sm transition-all">
+                                Weekly Delivery
+                            </button>
+                            <button id="freq-biweekly" onclick="setFrequency('biweekly')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-charcoal hover:text-forest transition-all">
+                                Bi-Weekly (Every 2 Wks)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Plan 1: Starter Box -->
+                        <div class="bg-white rounded-3xl p-7 sm:p-8 border border-cream-dark shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between">
+                                    <span class="bg-forest-muted text-forest text-xs font-bold px-3 py-1 rounded-full">1–2 Person Household</span>
+                                    <span class="text-xs text-charcoal-muted font-medium">4–5 Core Items</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-forest mt-4">Starter Pantry Box</h3>
+                                <p class="text-sm text-charcoal-muted mt-1.5">Ideal for young professionals and couples cooking 4–5 home meals a week.</p>
+                                
+                                <div class="my-6 pb-6 border-b border-cream-dark">
+                                    <span id="starter-price" class="text-3xl sm:text-4xl font-bold text-forest">BDT 1,150</span>
+                                    <span id="starter-period" class="text-sm text-charcoal-muted">/ week • Free Dhaka delivery</span>
+                                </div>
+
+                                <ul class="space-y-3 text-sm text-charcoal">
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-forest shrink-0 mt-0.5"></i>
+                                        <span><strong>2 kg</strong> Heirloom or aged regional rice</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-forest shrink-0 mt-0.5"></i>
+                                        <span><strong>500 ml</strong> Cold-pressed mustard or sesame oil</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-forest shrink-0 mt-0.5"></i>
+                                        <span><strong>2 Artisanal Jars/Tins</strong> (spices, lentils, honey, or jaggery)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-forest shrink-0 mt-0.5"></i>
+                                        <span>1-click skip, pause, or swap before Tuesday 8 PM</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <button onclick="selectPlanAndGo('Starter Pantry Box')" class="mt-8 w-full py-3.5 px-5 rounded-xl border-2 border-forest text-forest hover:bg-forest hover:text-white font-bold text-sm transition-colors">
+                                Reserve Starter Box on Waitlist
+                            </button>
+                        </div>
+
+                        <!-- Plan 2: Family Box -->
+                        <div class="bg-white rounded-3xl p-7 sm:p-8 border-2 border-terracotta shadow-md relative flex flex-col justify-between">
+                            <div class="absolute -top-3.5 right-6 bg-terracotta text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-sm">
+                                Most Popular for Families
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between">
+                                    <span class="bg-terracotta-light text-terracotta text-xs font-bold px-3 py-1 rounded-full">3–5+ Person Household</span>
+                                    <span class="text-xs text-charcoal-muted font-medium">7–8 Core Items</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-forest mt-4">Family Kitchen Box</h3>
+                                <p class="text-sm text-charcoal-muted mt-1.5">Full weekly pantry replenishment with larger staple quantities and seasonal delicacies.</p>
+                                
+                                <div class="my-6 pb-6 border-b border-cream-dark">
+                                    <span id="family-price" class="text-3xl sm:text-4xl font-bold text-forest">BDT 1,950</span>
+                                    <span id="family-period" class="text-sm text-charcoal-muted">/ week • Free Dhaka delivery</span>
+                                </div>
+
+                                <ul class="space-y-3 text-sm text-charcoal">
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-terracotta shrink-0 mt-0.5"></i>
+                                        <span><strong>5 kg</strong> Heirloom aromatic &amp; daily parboiled rice duo</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-terracotta shrink-0 mt-0.5"></i>
+                                        <span><strong>1 Litre</strong> Cold-pressed Pabna mustard oil + pure ghee taster</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-terracotta shrink-0 mt-0.5"></i>
+                                        <span><strong>4 Artisanal Staples</strong> (stone-ground spices, deshi dal, honey/gur)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-terracotta shrink-0 mt-0.5"></i>
+                                        <span>Priority seasonal harvest access &amp; free glass jar exchange</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <button onclick="selectPlanAndGo('Family Kitchen Box')" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white font-bold text-sm shadow-sm transition-colors">
+                                Reserve Family Box on Waitlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flexible Pause / Skip Policy Box -->
+                <div class="mt-12 bg-cream-dark/80 rounded-2xl p-6 sm:p-8 border border-forest/15">
+                    <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                        <div class="w-12 h-12 rounded-2xl bg-forest text-ochre flex items-center justify-center shrink-0">
+                            <i data-lucide="pause-circle" class="w-6 h-6"></i>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="text-lg font-bold text-forest">Our Zero-Lock-In Promise: Pause, Skip, or Cancel Anytime</h3>
+                            <p class="text-sm text-charcoal-muted leading-relaxed">
+                                Travelling for Eid, eating out more this week, or still finishing last week's rice? You can pause deliveries for up to 4 weeks or cancel your subscription with a single click before Tuesday 8:00 PM—no phone calls, no penalty fees, and no silent auto-renewals on skipped weeks.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             PAGE 3: OUR PRODUCERS (CONSIDERATION & TRUST)
+        ====================================================================== -->
+        <section id="page-producers" class="page-section hidden fade-in">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <!-- Header -->
+                <div class="max-w-3xl">
+                    <span class="inline-block bg-forest-muted text-forest text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                        Stage 3: Consideration &amp; Post-Purchase Trust
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-bold text-forest">Know the hands and soil behind every jar in your pantry.</h1>
+                    <p class="text-charcoal-muted mt-3 text-base leading-relaxed">
+                        Urban consumers often doubt whether "organic" or "authentic" labels are genuine. We partner directly with smallholder cooperatives and traditional mills across four Bangladeshi agricultural regions.
+                    </p>
+                </div>
+
+                <!-- Regional Producer Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+                    <!-- Region 1: Bogura -->
+                    <div class="bg-white rounded-2xl p-6 sm:p-7 border border-cream-dark shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-3 py-1 rounded-full">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Bogura • Sariakandi Char
+                            </span>
+                            <span class="text-xs font-semibold text-forest">Partner Since Launch Cohort</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-forest">Jamuna Char Spice Collective</h3>
+                        <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                            Grown on mineral-rich alluvial silt along the Jamuna riverbanks, our red chilies and turmeric are sun-dried on raised bamboo mats rather than dusty roadsides, then stone-ground at low temperatures to preserve essential oils.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-cream flex flex-wrap gap-2 text-xs">
+                            <span class="bg-cream px-2.5 py-1 rounded-md font-medium text-charcoal">Zero Sudan Dye</span>
+                            <span class="bg-cream px-2.5 py-1 rounded-md font-medium text-charcoal">Raised-Mat Sun Drying</span>
+                            <span class="bg-cream px-2.5 py-1 rounded-md font-medium text-charcoal">Moisture Tested &lt;10%</span>
+                        </div>
+                    </div>
+
+                    <!-- Region 2: Sundarbans -->
+                    <div class="bg-white rounded-2xl p-6 sm:p-7 border border-cream-dark shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-3 py-1 rounded-full">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Sundarbans • Shyamnagar
+                            </span>
+                            <span class="text-xs font-semibold text-forest">Fair-Harvest Certified</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-forest">Mawali Mangrove Honey Harvesters</h3>
+                        <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                            Sourced directly from traditional Mawali honey collectors operating with Forest Department permits. Honey is cold-strained through fine muslin—never heat-pasteurized or diluted with sugar syrup—keeping natural pollen intact.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-cream flex flex-wrap gap-2 text-xs">
+                            <span class="bg-cream px-2.5 py-1 rounded-md font-medium text-charcoal">100% Raw &amp; Unheated</span>
+                            <span class="bg-cream px-2.5 py-1 rounded-md font-medium text-charcoal">Single-Bloom Traceable</span>
+                            <span class="bg-cream px-2.5 py-1 rounded-md font-medium text-charcoal">Direct Collector Fair Pay</span>
+                        </div>
+                    </div>
+
+                    <!-- Region 3: Dinajpur -->
+                    <div class="bg-white rounded-2xl p-6 sm:p-7 border border-cream-dark shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-3 py-1 rounded-full">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Dinajpur • Chirirbandar
+                            </span>
+                            <span class="text-xs font-semibold text-forest">Heirloom Seed Preservation</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-forest">Barendra Heritage Rice Growers</h3>
+                        <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                            Dedicated family farms cultivating authentic Kataribhog and Kalijira aromatic varieties. Paddy is parboiled and husked in small batches without chemical polishing agents so the natural bran aroma remains intact.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-cream flex flex-wrap gap-2 text-xs">
+                            <span class="bg-cream px-2.5 py-1 rounded-md font-medium text-charcoal">Unpolished Grain</span>
+                            <span class="bg-cream px-2.5 py-1 rounded-md font-medium text-charcoal">6-Month Natural Aging</span>
+                            <span class="bg-cream px-2.5 py-1 rounded-md font-medium text-charcoal">Zero Artificial Aroma</span>
+                        </div>
+                    </div>
+
+                    <!-- Region 4: Pabna -->
+                    <div class="bg-white rounded-2xl p-6 sm:p-7 border border-cream-dark shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-3 py-1 rounded-full">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Pabna • Bera &amp; Santhia
+                            </span>
+                            <span class="text-xs font-semibold text-forest">Traditional Wood Ghani</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-forest">Ichamati Cold-Press Oil &amp; Dairy Mill</h3>
+                        <p class="text-sm text-charcoal-muted mt-2 leading-relaxed">
+                            Using slow-turning tamarind-wood ghanis that keep extraction temperatures below 40°C, our Pabna partners press locally grown yellow and black mustard seeds for bold, authentic flavour and natural antioxidants.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-cream flex flex-wrap gap-2 text-xs">
+                            <span class="bg-cream px-2.5 py-1 rounded-md font-medium text-charcoal">First-Press Only</span>
+                            <span class="bg-cream px-2.5 py-1 rounded-md font-medium text-charcoal">No Hexane Solvents</span>
+                            <span class="bg-cream px-2.5 py-1 rounded-md font-medium text-charcoal">UV-Protected Glass</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3-Point Quality & Food Safety Standards -->
+                <div class="mt-12 bg-forest text-cream rounded-3xl p-7 sm:p-10">
+                    <div class="max-w-2xl mb-8">
+                        <span class="text-xs font-bold uppercase tracking-widest text-ochre">Quality Assurance Protocol</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold mt-1">Our 3-Gate Sourcing &amp; Safety Standard</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-forest-light/40 border border-cream/15 rounded-2xl p-5">
+                            <i data-lucide="microscope" class="w-6 h-6 text-ochre mb-3"></i>
+                            <h3 class="font-bold text-lg">Gate 1: Batch Purity Screening</h3>
+                            <p class="text-sm text-cream/85 mt-1.5 leading-relaxed">
+                                Every incoming lot undergoes moisture testing, visual foreign-matter sorting, and basic adulteration screening before acceptance at our packing hub.
+                            </p>
+                        </div>
+
+                        <div class="bg-forest-light/40 border border-cream/15 rounded-2xl p-5">
+                            <i data-lucide="tag" class="w-6 h-6 text-ochre mb-3"></i>
+                            <h3 class="font-bold text-lg">Gate 2: Transparent Batch Labels</h3>
+                            <p class="text-sm text-cream/85 mt-1.5 leading-relaxed">
+                                Each jar and pouch carries its harvest district, packing date, best-before window, and storage guidance in line with BSTI consumer standards.
+                            </p>
+                        </div>
+
+                        <div class="bg-forest-light/40 border border-cream/15 rounded-2xl p-5">
+                            <i data-lucide="heart-handshake" class="w-6 h-6 text-ochre mb-3"></i>
+                            <h3 class="font-bold text-lg">Gate 3: Freshness Replacement Guarantee</h3>
+                            <p class="text-sm text-cream/85 mt-1.5 leading-relaxed">
+                                If any jar arrives damaged or fails your freshness expectation, report it via photo within 24 hours for an automatic credit or next-drop replacement.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             PAGE 4: JOIN & FAQ (DECISION & POST-PURCHASE SUPPORT)
+        ====================================================================== -->
+        <section id="page-join-faq" class="page-section hidden fade-in">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- Left Column: Simulated Waitlist Interest Form -->
+                    <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-cream-dark shadow-md">
+                        <span class="inline-block bg-terracotta-light text-terracotta text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                            Stage 4: Decision &amp; Onboarding
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-forest">Join the Dhaka Launch Waitlist</h1>
+                        <p class="text-sm text-charcoal-muted mt-2">
+                            Reserve priority access for our first 60 weekly subscriber spots and receive an invitation to our neighborhood tasting drop.
+                        </p>
+
+                        <!-- Mandatory Prototype Disclaimer Box -->
+                        <div class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex items-start gap-2.5">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-terracotta shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong>Academic Prototype Notice:</strong> Please enter <em>fictional/sample details only</em>. This form simulates user onboarding in the browser—no personal data is transmitted or stored on any server, and no payments are processed.
+                            </div>
+                        </div>
+
+                        <!-- Interactive Simulated Form -->
+                        <form id="waitlist-form" onsubmit="handleWaitlistSubmit(event)" class="mt-6 space-y-4">
+                            <div>
+                                <label for="sim-name" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">Display Name (Sample / Alias)</label>
+                                <input type="text" id="sim-name" required placeholder="e.g., Ayesha Rahman (Demo)" class="w-full px-4 py-3 rounded-xl bg-cream border border-cream-dark focus:border-forest focus:bg-white focus:outline-none text-sm">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sim-area" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">Dhaka Delivery Zone</label>
+                                    <select id="sim-area" class="w-full px-4 py-3 rounded-xl bg-cream border border-cream-dark focus:border-forest focus:bg-white focus:outline-none text-sm">
+                                        <option value="Dhanmondi">Dhanmondi</option>
+                                        <option value="Gulshan / Banani">Gulshan / Banani</option>
+                                        <option value="Uttara">Uttara</option>
+                                        <option value="Mirpur DOHS">Mirpur DOHS</option>
+                                        <option value="Bashundhara R/A">Bashundhara R/A</option>
+                                        <option value="Mohammadpur">Mohammadpur</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="sim-plan" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">Preferred Box Plan</label>
+                                    <select id="sim-plan" class="w-full px-4 py-3 rounded-xl bg-cream border border-cream-dark focus:border-forest focus:bg-white focus:outline-none text-sm">
+                                        <option value="Starter Pantry Box">Starter Pantry Box (BDT 1,150)</option>
+                                        <option value="Family Kitchen Box">Family Kitchen Box (BDT 1,950)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">Staple You Care Most About</label>
+                                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-cream border border-cream-dark cursor-pointer hover:border-forest">
+                                        <input type="checkbox" checked class="accent-forest rounded"> Cold-Pressed Mustard Oil
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-cream border border-cream-dark cursor-pointer hover:border-forest">
+                                        <input type="checkbox" checked class="accent-forest rounded"> Heirloom Kataribhog Rice
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-cream border border-cream-dark cursor-pointer hover:border-forest">
+                                        <input type="checkbox" class="accent-forest rounded"> Sun-Dried Bogura Spices
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-cream border border-cream-dark cursor-pointer hover:border-forest">
+                                        <input type="checkbox" class="accent-forest rounded"> Raw Sundarbans Honey
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-terracotta hover:bg-terracotta-hover text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all active:scale-98 flex items-center justify-center gap-2">
+                                <span>Simulate Waitlist Sign-Up</span>
+                                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+
+                        <!-- Confirmation Feedback Card (Hidden until simulated submit) -->
+                        <div id="waitlist-confirmation" class="hidden mt-6 p-5 rounded-2xl bg-forest-muted border border-forest/20 text-forest space-y-2 fade-in">
+                            <div class="flex items-center gap-2 font-bold text-base">
+                                <i data-lucide="party-popper" class="w-5 h-5 text-terracotta"></i>
+                                <span>Simulated Waitlist Spot Reserved!</span>
+                            </div>
+                            <p id="confirmation-summary" class="text-sm text-charcoal leading-relaxed"></p>
+                            <p class="text-xs text-charcoal-muted pt-1">
+                                <em>Prototype confirmation only: No data was saved to a database.</em>
+                            </p>
+                            <button onclick="resetWaitlistForm()" class="text-xs font-bold text-terracotta hover:underline pt-1 inline-block">
+                                Reset simulation
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Expandable FAQs (Post-Purchase & Objection Handling) -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Post-Purchase Support &amp; Clarity</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-forest mt-1">Frequently Asked Questions</h2>
+                            <p class="text-sm text-charcoal-muted mt-2">
+                                Clear answers on delivery windows, seasonal swaps, cancellations, and how we respond if something goes wrong.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3" id="faq-accordion">
+                            <!-- FAQ 1 -->
+                            <div class="bg-white rounded-2xl border border-cream-dark overflow-hidden">
+                                <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-forest text-sm sm:text-base hover:bg-cream/50 transition-colors">
+                                    <span>1. What are your exact delivery days and time windows?</span>
+                                    <i data-lucide="chevron-down" id="faq-icon-1" class="w-4 h-4 text-terracotta shrink-0 transition-transform duration-200 rotate-180"></i>
+                                </button>
+                                <div id="faq-body-1" class="px-5 pb-4 text-sm text-charcoal-muted leading-relaxed border-t border-cream">
+                                    All weekly and bi-weekly boxes are delivered every <strong>Thursday between 4:00 PM and 8:00 PM</strong> across major Dhaka residential zones. You receive an SMS dispatch notification when your courier leaves our hub, plus a 30-minute arrival call.
+                                </div>
+                            </div>
+
+                            <!-- FAQ 2 -->
+                            <div class="bg-white rounded-2xl border border-cream-dark overflow-hidden">
+                                <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-forest text-sm sm:text-base hover:bg-cream/50 transition-colors">
+                                    <span>2. Can I swap an item I already have in my kitchen?</span>
+                                    <i data-lucide="chevron-down" id="faq-icon-2" class="w-4 h-4 text-terracotta shrink-0 transition-transform duration-200"></i>
+                                </button>
+                                <div id="faq-body-2" class="hidden px-5 pb-4 text-sm text-charcoal-muted leading-relaxed border-t border-cream">
+                                    Yes. Every Monday morning when we publish Thursday's box preview, you can swap up to two items from our seasonal pantry shelf (for example, trading wild honey for Pabna ghee or Bogura red lentils) before Tuesday 8:00 PM. We never make silent substitutions without your approval.
+                                </div>
+                            </div>
+
+                            <!-- FAQ 3 -->
+                            <div class="bg-white rounded-2xl border border-cream-dark overflow-hidden">
+                                <button onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-forest text-sm sm:text-base hover:bg-cream/50 transition-colors">
+                                    <span>3. How do pauses and cancellations work?</span>
+                                    <i data-lucide="chevron-down" id="faq-icon-3" class="w-4 h-4 text-terracotta shrink-0 transition-transform duration-200"></i>
+                                </button>
+                                <div id="faq-body-3" class="hidden px-5 pb-4 text-sm text-charcoal-muted leading-relaxed border-t border-cream">
+                                    There are zero contracts or minimum week commitments. You can pause upcoming boxes for up to 4 weeks or cancel your subscription entirely with one click before the Tuesday 8:00 PM cut-off—no phone calls or cancellation fees required.
+                                </div>
+                            </div>
+
+                            <!-- FAQ 4 -->
+                            <div class="bg-white rounded-2xl border border-cream-dark overflow-hidden">
+                                <button onclick="toggleFaq(4)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-forest text-sm sm:text-base hover:bg-cream/50 transition-colors">
+                                    <span>4. What happens if a delivery is delayed or a jar arrives damaged?</span>
+                                    <i data-lucide="chevron-down" id="faq-icon-4" class="w-4 h-4 text-terracotta shrink-0 transition-transform duration-200"></i>
+                                </button>
+                                <div id="faq-body-4" class="hidden px-5 pb-4 text-sm text-charcoal-muted leading-relaxed border-t border-cream">
+                                    If severe traffic or weather delays your Thursday window, we notify you proactively via SMS before 6:30 PM with a revised slot. If any glass jar breaks or an item fails our freshness standard, message us a quick photo within 24 hours and we will issue an immediate credit or send a priority replacement item.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-forest-dark text-cream/85 border-t border-forest-light/20 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-cream/10">
+                <div>
+                    <div class="flex items-center gap-2 text-cream">
+                        <i data-lucide="package-open" class="w-5 h-5 text-ochre"></i>
+                        <span class="font-serif-display text-xl font-bold">DhakaPantry Box</span>
+                    </div>
+                    <p class="text-xs text-cream/70 mt-2.5 leading-relaxed max-w-xs">
+                        Curated weekly Bangladeshi pantry staples sourced directly from smallholder growers in Bogura, Sundarbans, Dinajpur, and Pabna.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-ochre mb-3">Path to Purchase Pages</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('home')" class="hover:text-white transition-colors">1. Home (Awareness &amp; Sample Box)</button></li>
+                        <li><button onclick="navigateTo('how-it-works')" class="hover:text-white transition-colors">2. How It Works &amp; Boxes (Consideration)</button></li>
+                        <li><button onclick="navigateTo('producers')" class="hover:text-white transition-colors">3. Our Producers (Trust &amp; Provenance)</button></li>
+                        <li><button onclick="navigateTo('join-faq')" class="hover:text-white transition-colors">4. Join &amp; FAQ (Decision &amp; Support)</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-ochre mb-3">Academic Prototype Compliance</h4>
+                    <p class="text-xs text-cream/70 leading-relaxed">
+                        Built as a fictional e-business prototype for E-Business (314). No commercial transactions, live payment processing, or real personal data collection occur on this site.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/60">
+                <span>&copy; 2026 DhakaPantry Box (Fictional Academic Venture). All rights reserved.</span>
+                <span>Dhaka, Bangladesh • Relationship-Building Prototype</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        // Initialize Lucide icons on load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updateActiveNav('home');
+        });
+
+        // Multi-page/section navigation handler
+        function navigateTo(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.add('hidden'));
+
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.remove('hidden');
+                // Retrigger subtle fade animation
+                target.classList.remove('fade-in');
+                void target.offsetWidth;
+                target.classList.add('fade-in');
+            }
+
+            updateActiveNav(pageId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Highlight active link in desktop and mobile nav
+        function updateActiveNav(pageId) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-nav') === pageId) {
+                    btn.classList.add('nav-link-active');
+                } else {
+                    btn.classList.remove('nav-link-active');
+                }
+            });
+
+            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                if (btn.getAttribute('data-nav') === pageId) {
+                    btn.classList.add('bg-cream-dark', 'text-terracotta', 'font-bold');
+                } else {
+                    btn.classList.remove('bg-cream-dark', 'text-terracotta', 'font-bold');
+                }
+            });
+        }
+
+        // Mobile drawer toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+                openIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        }
+
+        // Toggle Weekly vs Bi-Weekly pricing on Page 2
+        function setFrequency(freq) {
+            const weeklyBtn = document.getElementById('freq-weekly');
+            const biweeklyBtn = document.getElementById('freq-biweekly');
+            const starterPrice = document.getElementById('starter-price');
+            const starterPeriod = document.getElementById('starter-period');
+            const familyPrice = document.getElementById('family-price');
+            const familyPeriod = document.getElementById('family-period');
+
+            if (freq === 'weekly') {
+                weeklyBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-forest text-white shadow-sm transition-all';
+                biweeklyBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-charcoal hover:text-forest transition-all';
+                starterPrice.textContent = 'BDT 1,150';
+                starterPeriod.textContent = '/ week • Free Dhaka delivery';
+                familyPrice.textContent = 'BDT 1,950';
+                familyPeriod.textContent = '/ week • Free Dhaka delivery';
+            } else {
+                biweeklyBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-forest text-white shadow-sm transition-all';
+                weeklyBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-charcoal hover:text-forest transition-all';
+                starterPrice.textContent = 'BDT 1,220';
+                starterPeriod.textContent = '/ fortnight • Free Dhaka delivery';
+                familyPrice.textContent = 'BDT 2,050';
+                familyPeriod.textContent = '/ fortnight • Free Dhaka delivery';
+            }
+        }
+
+        // Pre-select plan and navigate to Join page
+        function selectPlanAndGo(planName) {
+            const planSelect = document.getElementById('sim-plan');
+            if (planSelect) {
+                planSelect.value = planName;
+            }
+            navigateTo('join-faq');
+        }
+
+        // Simulated Waitlist Form Submission (No real data stored)
+        function handleWaitlistSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('sim-name').value.trim();
+            const area = document.getElementById('sim-area').value;
+            const plan = document.getElementById('sim-plan').value;
+
+            const form = document.getElementById('waitlist-form');
+            const confirmation = document.getElementById('waitlist-confirmation');
+            const summary = document.getElementById('confirmation-summary');
+
+            summary.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>! Your simulated priority interest for the <strong>${escapeHtml(plan)}</strong> in <strong>${escapeHtml(area)}</strong> has been previewed for our Thursday drop route.`;
+
+            form.classList.add('hidden');
+            confirmation.classList.remove('hidden');
+        }
+
+        function resetWaitlistForm() {
+            const form = document.getElementById('waitlist-form');
+            const confirmation = document.getElementById('waitlist-confirmation');
+            form.reset();
+            confirmation.classList.add('hidden');
+            form.classList.remove('hidden');
+        }
+
+        // Expandable FAQ Accordion
+        function toggleFaq(index) {
+            const body = document.getElementById('faq-body-' + index);
+            const icon = document.getElementById('faq-icon-' + index);
+            const isHidden = body.classList.contains('hidden');
+
+            if (isHidden) {
+                body.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                body.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Basic HTML sanitization for simulated display output
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
